@@ -57,10 +57,27 @@ async function saveSettings() {
   }
 }
 
-const languageOptions = [
-  { label: 'French', value: 'fr' },
-  { label: 'English', value: 'en' }
-]
+const frEnabled = computed({
+  get: () => form.value.languages.includes('fr'),
+  set: (val: boolean) => {
+    if (val && !form.value.languages.includes('fr')) {
+      form.value.languages.push('fr')
+    } else if (!val) {
+      form.value.languages = form.value.languages.filter(l => l !== 'fr')
+    }
+  }
+})
+
+const enEnabled = computed({
+  get: () => form.value.languages.includes('en'),
+  set: (val: boolean) => {
+    if (val && !form.value.languages.includes('en')) {
+      form.value.languages.push('en')
+    } else if (!val) {
+      form.value.languages = form.value.languages.filter(l => l !== 'en')
+    }
+  }
+})
 
 // Test Ollama connection
 const testingOllama = ref(false)
@@ -178,11 +195,12 @@ async function testOllama() {
             <UFormField label="Languages">
               <div class="flex gap-4">
                 <UCheckbox
-                  v-for="lang in languageOptions"
-                  :key="lang.value"
-                  v-model="form.languages"
-                  :value="lang.value"
-                  :label="lang.label"
+                  v-model="frEnabled"
+                  label="French"
+                />
+                <UCheckbox
+                  v-model="enEnabled"
+                  label="English"
                 />
               </div>
             </UFormField>

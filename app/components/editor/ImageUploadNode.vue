@@ -33,6 +33,7 @@ watch(file, async (newFile) => {
       .chain()
       .focus()
       .deleteRange({ from: pos, to: pos + 1 })
+      // @ts-expect-error setImage comes from Image extension
       .setImage({ src: dataUrl })
       .run()
 

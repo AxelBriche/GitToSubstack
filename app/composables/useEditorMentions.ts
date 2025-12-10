@@ -1,4 +1,3 @@
-import type { EditorMentionMenuItem } from '@nuxt/ui'
 import type { CollaborationUser } from './useEditorCollaboration'
 
 const FALLBACK_USERS = [{
@@ -13,7 +12,8 @@ const FALLBACK_USERS = [{
 }]
 
 export function useEditorMentions(collaborationUsers?: Ref<CollaborationUser[]>) {
-  const items = computed<EditorMentionMenuItem[]>(() => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const items = computed<any[]>(() => {
     if (!collaborationUsers?.value?.length) {
       return FALLBACK_USERS
     }

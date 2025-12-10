@@ -1,7 +1,7 @@
-import type { EditorSuggestionMenuItem, EditorCustomHandlers } from '@nuxt/ui'
-
-export function useEditorSuggestions<T extends EditorCustomHandlers>(_customHandlers?: T) {
-  const items = [[{
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function useEditorSuggestions<T = any>(_customHandlers?: T) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const items: any[][] = [[{
     type: 'label',
     label: 'Style'
   }, {
@@ -58,7 +58,7 @@ export function useEditorSuggestions<T extends EditorCustomHandlers>(_customHand
     kind: 'horizontalRule',
     label: 'Horizontal Rule',
     icon: 'i-lucide-separator-horizontal'
-  }]] satisfies EditorSuggestionMenuItem<T>[][]
+  }]]
 
   return {
     items

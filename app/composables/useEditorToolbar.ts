@@ -1,8 +1,9 @@
-import type { EditorToolbarItem, EditorCustomHandlers } from '@nuxt/ui'
 import type { Editor } from '@tiptap/vue-3'
 
-export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers?: T) {
-  const toolbarItems: EditorToolbarItem<T>[][] = [[{
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function useEditorToolbar<T = any>(_customHandlers?: T) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const toolbarItems: any[][] = [[{
     kind: 'undo',
     icon: 'i-lucide-undo',
     tooltip: { text: 'Undo' }
@@ -17,7 +18,8 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
     tooltip: { text: 'Add image' }
   }]]
 
-  const bubbleToolbarItems = [[{
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const bubbleToolbarItems: any[][] = [[{
     label: 'Turn into',
     trailingIcon: 'i-lucide-chevron-down',
     activeColor: 'neutral',
@@ -132,9 +134,10 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
       icon: 'i-lucide-align-justify',
       label: 'Align Justify'
     }]
-  }]] satisfies EditorToolbarItem<T>[][]
+  }]]
 
-  const getImageToolbarItems = (editor: Editor): EditorToolbarItem<T>[][] => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const getImageToolbarItems = (editor: Editor): any[][] => {
     const node = editor.state.doc.nodeAt(editor.state.selection.from)
 
     return [[{

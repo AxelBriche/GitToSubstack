@@ -46,7 +46,7 @@ watch([content, title], () => {
 })
 
 // Auto-save debounced
-const saveTimeout = ref<NodeJS.Timeout | null>(null)
+const saveTimeout = ref<ReturnType<typeof setTimeout> | null>(null)
 watch([content, title], () => {
   if (saveTimeout.value) clearTimeout(saveTimeout.value)
   saveTimeout.value = setTimeout(saveArticle, 2000)

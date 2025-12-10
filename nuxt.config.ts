@@ -11,11 +11,7 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
-  ui: {
-    experimental: {
-      componentDetection: true
-    }
-  },
+  ui: {},
 
   runtimeConfig: {
     // Private keys (server-side only)

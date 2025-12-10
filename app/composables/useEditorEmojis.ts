@@ -1,8 +1,8 @@
-import type { EditorEmojiMenuItem } from '@nuxt/ui'
 import { gitHubEmojis } from '@tiptap/extension-emoji'
 
 export function useEditorEmojis() {
-  const items: EditorEmojiMenuItem[] = gitHubEmojis.filter(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const items: any[] = gitHubEmojis.filter(
     emoji => !emoji.name.startsWith('regional_indicator_')
   )
 

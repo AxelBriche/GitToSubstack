@@ -46,10 +46,11 @@ export async function analyzeGitHistory(
   )
 
   // Calculate stats
-  const diffStat = await git.diffSummary([
-    `${commits[commits.length - 1].hash}^`,
-    commits[0].hash
-  ]).catch(() => ({ changed: 0, insertions: 0, deletions: 0 }))
+  const lastCommit = commits[commits.length - 1]
+  const firstCommit = commits[0]
+  const diffStat = lastCommit && firstCommit
+    ? await git.diffSummary([`${lastCommit.hash}^`, firstCommit.hash]).catch(() => ({ changed: 0, insertions: 0, deletions: 0 }))
+    : { changed: 0, insertions: 0, deletions: 0 }
 
   // Generate summary
   const summary = generateCommitSummary(commits)
@@ -69,25 +70,25 @@ export async function analyzeGitHistory(
 
 function generateCommitSummary(commits: GitCommit[]): string {
   if (commits.length === 0) return 'No changes'
-  if (commits.length === 1) return commits[0].message
+  if (commits.length === 1 && commits[0]) return commits[0].message
 
   // Group by type of change
-  const types: Record<string, string[]> = {
-    feat: [],
-    fix: [],
-    refactor: [],
-    docs: [],
-    style: [],
-    test: [],
-    chore: [],
-    other: []
+  const types = {
+    feat: [] as string[],
+    fix: [] as string[],
+    refactor: [] as string[],
+    docs: [] as string[],
+    style: [] as string[],
+    test: [] as string[],
+    chore: [] as string[],
+    other: [] as string[]
   }
 
   for (const commit of commits) {
     const message = commit.message.toLowerCase()
     let categorized = false
 
-    for (const type of Object.keys(types)) {
+    for (const type of Object.keys(types) as (keyof typeof types)[]) {
       if (message.startsWith(type) || message.includes(`(${type})`)) {
         types[type].push(commit.message)
         categorized = true
@@ -143,14 +144,15 @@ export async function getRepoInfo(projectPath: string): Promise<{
 
   let name = projectPath.split('/').pop() || 'unknown'
 
-  if (remotes.length > 0 && remotes[0].refs.fetch) {
-    const match = remotes[0].refs.fetch.match(/\/([^/]+?)(?:\.git)?$/)
-    if (match) name = match[1]
+  const firstRemote = remotes[0]
+  if (firstRemote?.refs.fetch) {
+    const match = firstRemote.refs.fetch.match(/\/([^/]+?)(?:\.git)?$/)
+    if (match?.[1]) name = match[1]
   }
 
   return {
     name,
     branch: branch.current,
-    remote: remotes[0]?.refs.fetch
+    remote: firstRemote?.refs.fetch
   }
 }

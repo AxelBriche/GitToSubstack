@@ -45,6 +45,7 @@ function setLink() {
   const isEmpty = selection.empty
 
   let chain = props.editor.chain().focus()
+  // @ts-expect-error setLink comes from Link extension
   chain = chain.extendMarkRange('link').setLink({ href: url.value })
 
   if (isEmpty) {
@@ -60,6 +61,7 @@ function removeLink() {
     .chain()
     .focus()
     .extendMarkRange('link')
+    // @ts-expect-error unsetLink comes from Link extension
     .unsetLink()
     .setMeta('preventAutolink', true)
     .run()

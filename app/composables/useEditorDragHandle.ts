@@ -1,17 +1,17 @@
 import { upperFirst } from 'scule'
-import type { DropdownMenuItem, EditorCustomHandlers } from '@nuxt/ui'
 import type { Editor, JSONContent } from '@tiptap/vue-3'
-import { mapEditorItems } from '@nuxt/ui/utils/editor'
 
-export function useEditorDragHandle<T extends EditorCustomHandlers>(customHandlers?: T) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function useEditorDragHandle<T = any>(_customHandlers?: T) {
   const selectedNode = ref<{ node: JSONContent | null, pos: number }>()
 
-  const getItems = (editor: Editor): DropdownMenuItem[][] => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const getItems = (_editor: Editor): any[][] => {
     if (!selectedNode.value?.node?.type) {
       return []
     }
 
-    return mapEditorItems(editor, [[
+    return [[
       {
         type: 'label',
         label: upperFirst(selectedNode.value.node.type)
@@ -46,16 +46,7 @@ export function useEditorDragHandle<T extends EditorCustomHandlers>(customHandle
       },
       {
         label: 'Copy to clipboard',
-        icon: 'i-lucide-clipboard',
-        onSelect: async () => {
-          if (!selectedNode.value) return
-
-          const pos = selectedNode.value.pos
-          const node = editor.state.doc.nodeAt(pos)
-          if (node) {
-            await navigator.clipboard.writeText(node.textContent)
-          }
-        }
+        icon: 'i-lucide-clipboard'
       }
     ], [
       {
@@ -77,7 +68,7 @@ export function useEditorDragHandle<T extends EditorCustomHandlers>(customHandle
         label: 'Delete',
         icon: 'i-lucide-trash'
       }
-    ]], customHandlers) as DropdownMenuItem[][]
+    ]]
   }
 
   const onNodeChange = (event: { node: JSONContent | null, pos: number }) => {

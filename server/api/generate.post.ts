@@ -73,8 +73,9 @@ export default defineEventHandler(async () => {
   }
 
   // Save as today's drafts
+  const dateStr = now.toISOString().split('T')[0] || new Date().toISOString().slice(0, 10)
   const generation: DailyGeneration = {
-    date: now.toISOString().split('T')[0],
+    date: dateStr,
     gitAnalysis,
     articles,
     questions

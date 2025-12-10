@@ -17,22 +17,24 @@
   "dependencies": {
     "@iconify-json/lucide": "^1.2.77",
     "@iconify-json/simple-icons": "^1.2.61",
-    "@nuxt/ui": "https://pkg.pr.new/@nuxt/ui@1b850bb",
+    "@nuxt/ui": "^3.0.0",
     "@tiptap/extension-collaboration": "^3.12.0",
     "@tiptap/extension-collaboration-caret": "^3.12.0",
     "@tiptap/extension-emoji": "^3.12.0",
     "@tiptap/extension-text-align": "^3.12.0",
+    "@tiptap/vue-3": "^3.13.0",
     "@vueuse/core": "^14.1.0",
+    "date-fns": "^4.1.0",
     "nuxt": "^4.2.1",
+    "resend": "^4.0.0",
+    "simple-git": "^3.27.0",
     "y-partykit": "^0.0.33",
     "yjs": "^13.6.27",
-    "simple-git": "^3.27.0",
-    "resend": "^4.0.0",
-    "date-fns": "^4.1.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.11.0",
+    "@types/node": "^24.10.2",
     "eslint": "^9.39.1",
     "typescript": "^5.9.3",
     "vue-tsc": "^3.1.5"
