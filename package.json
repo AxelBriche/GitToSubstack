@@ -1,0 +1,41 @@
+{
+  "name": "git-to-substack",
+  "version": "0.1.0",
+  "description": "Automated build-in-public articles from your git commits",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "typecheck": "nuxt typecheck",
+    "generate": "node scripts/generate.mjs",
+    "daily": "node scripts/daily.mjs"
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.77",
+    "@iconify-json/simple-icons": "^1.2.61",
+    "@nuxt/ui": "https://pkg.pr.new/@nuxt/ui@1b850bb",
+    "@tiptap/extension-collaboration": "^3.12.0",
+    "@tiptap/extension-collaboration-caret": "^3.12.0",
+    "@tiptap/extension-emoji": "^3.12.0",
+    "@tiptap/extension-text-align": "^3.12.0",
+    "@vueuse/core": "^14.1.0",
+    "nuxt": "^4.2.1",
+    "y-partykit": "^0.0.33",
+    "yjs": "^13.6.27",
+    "simple-git": "^3.27.0",
+    "resend": "^4.0.0",
+    "date-fns": "^4.1.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.11.0",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.1.5"
+  },
+  "packageManager": "pnpm@10.24.0"
+}

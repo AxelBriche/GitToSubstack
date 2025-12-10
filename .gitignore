@@ -1,0 +1,33 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+
+# Logs
+logs/*.log
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Content data (keep structure, ignore generated content)
+content/articles/**/*.json
+content/drafts/*.json
+content/*.json
+!content/.gitkeep
+
+# Keep logs directory structure
+!logs/.gitkeep
